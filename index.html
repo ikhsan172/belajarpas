@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BelajarPas — Kenali Gaya Belajarmu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-decor bg-blue"></div>
+  <div class="bg-decor bg-coral"></div>
+
+  <main class="shell">
+    <div class="top-meta">
+      <span class="pill-badge" id="step-badge">01 / 03</span>
+      <div class="logo">Belajar<span>Pas</span></div>
+    </div>
+
+    <div class="intro-head" id="page-head">
+      <h1>Kenali gaya belajarmu</h1>
+      <p>Jawab 8 pertanyaan singkat untuk mengenali preferensi belajarmu.</p>
+    </div>
+
+    <section class="phone-card">
+      <!-- Landing -->
+      <div id="landing" class="screen">
+        <div class="app-bar">
+          <span class="app-title">Beranda</span>
+          <span class="app-tag">Gratis</span>
+        </div>
+
+        <div class="screen-body">
+          <div class="banner-purple" onclick="startQuiz()">
+            <div class="banner-icon">🧠</div>
+            <div class="banner-content">
+              <div class="banner-top">
+                <strong>Kenali Gaya Belajarmu!</strong>
+                <span class="badge-new">NEW</span>
+              </div>
+              <p>Tes gaya belajar gratis — belajar lebih efektif dengan metode yang tepat untukmu!</p>
+            </div>
+            <span class="banner-arrow">›</span>
+          </div>
+
+          <div class="info-box">
+            <h3>Apa yang akan kamu dapatkan?</h3>
+            <ul class="feature-list">
+              <li><span>🎯</span> Mengetahui kecenderungan Visual, Auditori, atau Kinestetik</li>
+              <li><span>💡</span> Tips belajar praktis sesuai gaya belajarmu</li>
+              <li><span>⚡</span> Cepat, hanya 8 pertanyaan singkat</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bottom-bar">
+          <button class="btn-primary full" onclick="startQuiz()">Mulai Kuis Gratis →</button>
+        </div>
+      </div>
+
+      <!-- Intro Form -->
+      <div id="intro" class="screen hidden">
+        <div class="app-bar">
+          <button class="icon-btn" onclick="show('landing')" aria-label="Kembali">←</button>
+          <span class="app-title">Data Diri</span>
+          <button class="icon-btn" onclick="show('landing')" aria-label="Tutup">×</button>
+        </div>
+
+        <div class="screen-body">
+          <div class="question-card">
+            <div class="q-label">Sebelum mulai</div>
+            <h2 class="q-title">Kenalan dulu yuk!</h2>
+            <p class="muted-sm">Nama dan email ini hanya contoh isian untuk simulasi tugas, tidak disimpan ke server.</p>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Nama Lengkap</label>
+            <input id="name" placeholder="Masukkan nama kamu">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="nama@email.com">
+          </div>
+        </div>
+
+        <div class="bottom-bar">
+          <button class="btn-back" onclick="show('landing')" aria-label="Kembali">←</button>
+          <button class="btn-primary flex-1" onclick="begin()">Lanjut ke Kuis</button>
+        </div>
+      </div>
+
+      <!-- Quiz -->
+      <div id="quiz" class="screen hidden">
+        <div class="app-bar">
+          <button class="icon-btn" onclick="previous()" aria-label="Kembali">←</button>
+          <span class="app-title">Tes Gaya Belajar</span>
+          <button class="icon-btn" onclick="show('landing')" aria-label="Tutup">×</button>
+        </div>
+
+        <div class="screen-body">
+          <div class="progress-meta">
+            <span id="count">Pertanyaan 1 dari 8</span>
+            <span class="pct" id="pct">13%</span>
+          </div>
+          <div class="progress">
+            <div class="bar" id="bar"></div>
+          </div>
+
+          <div class="question-card">
+            <div class="q-label" id="q-num">Pertanyaan 1</div>
+            <h2 class="q-text" id="question"></h2>
+          </div>
+
+          <div id="options" class="options-list"></div>
+        </div>
+
+        <div class="bottom-bar">
+          <button class="btn-back" onclick="previous()" aria-label="Sebelumnya">←</button>
+          <button class="btn-primary flex-1" id="next" onclick="nextQuestion()">Lanjut</button>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div id="result" class="screen hidden"></div>
+    </section>
+
+    <footer>BelajarPas • Demo kuis edukasi untuk siswa SMA dan mahasiswa</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
